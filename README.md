@@ -36,7 +36,7 @@ Endpoint: GET /api/send-wa?phone=628xxx&msg=Halo
 http://localhost:3000/api/send-wa?phone=62812xxxxxx&msg=Test API WA sendiri
 
 // Penggunaan api WA dengan Media
-http://localhost:3000/api/send-wa?phone=62812xxxxxx&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&caption=IniGambarTest
+http://localhost:3000/api/send-wa?phone=62812xxxxxx&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&msg=IniGambarTest
 
 2. Kirim Media
 Endpoint: POST /api/send-wa
