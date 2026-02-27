@@ -51,7 +51,46 @@ JSON
 Menjalankan di Background (Produksi)
 Gunakan PM2 agar API tetap berjalan meskipun terminal ditutup:
 
-Bash
-npm install pm2 -g
-pm2 start index.js --name "wa-api"
+1. Instalasi PM2Instal PM2 secara global di komputer atau server Anda menggunakan npm:Bashnpm install pm2 -g
+2. Menjalankan Aplikasi dengan PM2Masuk ke folder project Anda, lalu jalankan perintah ini:Bashpm2 start index.js --name "wa-api-portal"
+index.js: Nama file utama Anda.--name "wa-api-portal": Memberikan nama pada proses agar mudah dikelola.
 
+3. Perintah Utama PM2 yang Sering Digunakan Perintah Fungsi
+
+=> pm2 list
+Melihat daftar aplikasi yang sedang berjalan dan statusnya.
+
+=> pm2 logs wa-api-portal
+Melihat log (termasuk untuk scan QR Code jika perlu).
+
+=> pm2 restart wa-api-portal
+Memuat ulang aplikasi (lakukan ini jika Anda edit kode).
+
+=> pm2 stop wa-api-portal
+Memberhentikan aplikasi sementara.
+
+=> pm2 delete wa-api-portal
+Menghapus aplikasi dari daftar PM2.
+
+=> pm2 monit 
+Monitoring dashboard (RAM, CPU, dan Log secara real-time).
+
+4. Cara Scan QR di PM2Karena PM2 berjalan di latar belakang (background), QR Code tidak akan langsung muncul. Anda harus memunculkannya melalui log:Jalankan aplikasi: 
+
+=> pm2 start index.js --name "wa-api-portal"
+
+Buka log: 
+=> pm2 logs wa-api-portal
+Scan QR yang muncul di terminal tersebut.
+
+5. Membuat Auto-Start Saat Windows/Server RestartAgar saat server mati listrik atau restart, API WA Anda otomatis menyala sendiri tanpa perlu diketik manual:Untuk Windows:Gunakan library pm2-windows-startup: 
+=> install pm2-windows-startup -g
+=> pm2-startup install
+=> pm2 save
+
+Untuk Linux (Ubuntu/CentOS):Bashpm2 startup
+# Ikuti instruksi perintah yang muncul di layar, lalu:
+pm2 save
+
+6. Tips ProduksiJika Anda melihat RAM aplikasi terus membengkak (karena Puppeteer/Chrome), Anda bisa mengatur agar PM2 restart otomatis jika RAM melebihi batas tertentu:
+=> pm2 start index.js --name "wa-api-portal" --max-memory-restart 500M
