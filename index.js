@@ -93,4 +93,4 @@ app.listen(PORT, () => {
 });
 
 // Penggunaan api WA
-// http://localhost:3000/api/send-wa?phone=6281213607209&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&caption=IniGambarTest
+// http://localhost:3000/api/send-wa?phone=6281xxxxxxx&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&caption=IniGambarTest
