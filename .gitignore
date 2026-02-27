@@ -1,0 +1,14 @@
+# Dependency
+node_modules/
+
+# WhatsApp Session (Penting: agar orang lain tidak bisa membajak WA Anda)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Logs
+npm-debug.log*
+logs/
+
+# OS Files
+.DS_Store
+Thumbs.db
