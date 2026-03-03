@@ -36,7 +36,20 @@ Endpoint: GET /api/send-wa?phone=628xxx&msg=Halo
 http://localhost:3000/api/send-wa?phone=62812xxxxxx&msg=Test API WA sendiri
 
 // Penggunaan api WA dengan Media
-http://localhost:3000/api/send-wa?phone=62812xxxxxx&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&msg=IniGambarTest
+
+// dengan masing2 caption
+// http://localhost:3000/api/send-wa?phone=6281xxxxxxx&urls=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf,https://picsum.photos/400/300&captions=Ini_PDF,Ini_Gambar&msg=Halo_Admin_Ini_Banyak_File
+
+
+// tanpa caption
+// http://localhost:3000/api/send-wa?phone=6281xxxxxxx&urls=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf,https://picsum.photos/400/300&msg=Halo_Admin_Ini_Banyak_File
+
+
+// hanya 1 file
+// http://localhost:3000/api/send-wa?phone=6281xxxxxxx&urls=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&msg=Halo_Admin_Ini_Banyak_File
+
+
+
 
 2. Kirim Media
 Endpoint: POST /api/send-wa
@@ -44,9 +57,18 @@ Body (JSON):
 
 JSON
 {
-    "phone": "628xxx",
-    "message": "Caption pesan",
-    "url": "[https://link-file.com/dokumen.pdf](https://link-file.com/dokumen.pdf)"
+    "phone": "6281213607209",
+    "message": "Halo, berikut adalah dokumen Anda",
+    "files": [
+        {
+            "url": "https://pemerintah.com/berkas.pdf",
+            "caption": "Dokumen PDF"
+        },
+        {
+            "url": "https://picsum.photos/400/300",
+            "caption": "Foto Pendukung"
+        }
+    ]
 }
 Menjalankan di Background (Produksi)
 Gunakan PM2 agar API tetap berjalan meskipun terminal ditutup:
